@@ -1,5 +1,12 @@
 package com.example.demo.models;
 
-public class TicketStatus {
-    
+public enum TicketStatus {
+
+    OPEN,
+    ASSIGNED,
+    IN_PROGRESS,
+    PENDING,
+    RESOLVED,
+    CLOSED,
+    REOPENED
 }

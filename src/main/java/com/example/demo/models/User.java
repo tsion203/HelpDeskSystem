@@ -1,51 +1,47 @@
 package com.example.demo.models;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "users")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 
 public class User {
 
-private String FisrtName;
-  private String LastName;
-  private String Email;
-  private String Password;
-  
-  public User() {
-    System.out.println("User initialized");
-  }
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
-  //Parameterized constructor
-  public User(String fisrtName, String lastName, String email, String password) {
-    this.FisrtName = fisrtName;
-    this.LastName = lastName;
-    this.Email = email;
-    this.Password = password; 
-  }
+    private String employeeId; 
 
-  //Getters and Setters
-  public String getFirstName() {
-    return FisrtName;
-  }
-  public void setFirstName(String fisrtName) {
-    this.FisrtName = fisrtName;
-  }
+    private String firstName;
 
-  public String getLastName() {
-    return LastName;
-  }
-  public void setLastName(String lastName) {
-    this.LastName = lastName;
-  }
+    private String lastName;
 
-   public String getEmail() {
-    return Email;
-  }
-  public void setEmail(String fisrtName) {
-    this.FisrtName = fisrtName;
-  }
-  
-  public void getPassword(){
-    return Password;
-  }
-  public void setPassword(){
-    this.Password = password; 
-  }
+    private String email;
+
+    private String phoneNumber;
+
+    private Boolean active;
+
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    private Department department;
+
+    @ManyToOne
+    @JoinColumn(name = "role_id")
+    private Role role;
 }

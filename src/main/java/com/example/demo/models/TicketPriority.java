@@ -1,5 +1,9 @@
 package com.example.demo.models;
 
-public class TicketPriority {
-    
+public enum TicketPriority {
+
+    LOW,
+    MEDIUM,
+    HIGH,
+    CRITICAL
 }
